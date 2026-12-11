@@ -1,0 +1,38 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: SQLite and FTS5 in this Python
+        run: python -c "import sqlite3,sys; c=sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(a)'); print(sys.version, sqlite3.sqlite_version, 'FTS5 ok')"
+      - name: Unit tests (read-only behaviour, WAL policy, masking, CLI errors)
+        run: python -m unittest discover -s tests -v
+      - name: Demo, in a folder whose name has a space
+        run: python audit.py demo --out "audit out"
+      - name: Plan on a WAL file, then check nothing appeared next to it
+        run: |
+          ls "audit out/demo_dbs" > before.txt
+          python audit.py inventory --db "audit out/demo_dbs/mail.db" --plan
+          python audit.py inventory --db "audit out/demo_dbs/mail.db" --out "inv out"
+          ls "audit out/demo_dbs" > after.txt
+          diff before.txt after.txt && echo "No file created next to mail.db"
+      - name: Imports of audit.py (no network module)
+        run: grep -nE "^(import|from) " audit.py

@@ -205,7 +205,7 @@ def open_readonly(path, policy):
         else:
             return None, "skipped", (
                 "WAL database with no -wal/-shm files next to it. Opening it, even read-only, "
-                "would make SQLite create those two files. Not opened. Re-run with "
+                "would make SQLite create those two files. Re-run with "
                 "--ingestion-stopped if nothing writes to it, or --wal-sidecars-ok to accept "
                 "the two files, or point the kit at a copy.")
     elif hdr["journal"] == "wal":
@@ -927,7 +927,7 @@ def audit(dbs, out, policy, args, mapping=None, claude_targets=(), demo_root=Non
         if p.parent == out_resolved:
             raise SystemExit("The output folder must not be the folder that holds %s. Choose another --out." % p.name)
     dirs = sorted({p.parent for p in dbs.values()})
-    before_dirs = {d: list_dir(d, skip=out_resolved) for d in dirs}
+    before_dirs = {d: list_dir(d) for d in dirs}
     before_fp = {label: fingerprint(p, full=full_hash) for label, p in dbs.items()}
 
     db_entries, cons = [], {}
@@ -996,7 +996,7 @@ def audit(dbs, out, policy, args, mapping=None, claude_targets=(), demo_root=Non
                       "before": b, "after": a, "unchanged": a == b})
     directories = []
     for d in dirs:
-        dd = diff_dir(before_dirs[d], list_dir(d, skip=out_resolved))
+        dd = diff_dir(before_dirs[d], list_dir(d))
         dd["folder"] = display_path(d, demo_root)
         directories.append(dd)
     mcp = mcp_inventory(claude_targets) if claude_targets else None
@@ -1162,7 +1162,8 @@ def plan(dbs, policy, mapping, claude_targets, out):
         sidecars = [s for s in ("-wal", "-shm", "-journal") if Path(str(p) + s).exists()]
         say("  would read the first 100 bytes, then open it with mode=ro and PRAGMA query_only"
             + ("; sidecar files present: %s" % ", ".join(sidecars) if sidecars else ""))
-        say("  a WAL file without -wal/-shm is not opened unless --ingestion-stopped or --wal-sidecars-ok")
+    if dbs:
+        say("\nA WAL file without -wal/-shm next to it is not opened unless --ingestion-stopped or --wal-sidecars-ok is given.")
     if mapping:
         say("\nChecks from the mapping: %s" % ", ".join(k for k in ("empty_text", "duplicate_keys", "orphans", "entity_spellings", "bench") if mapping.get(k)))
         say("  FTS5 coverage is measured for every external-content FTS5 table found")

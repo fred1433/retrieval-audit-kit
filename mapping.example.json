@@ -1,0 +1,24 @@
+{
+  "_comment": "Example mapping for the checks command. It points at the demo databases that 'python audit.py demo' builds in audit-out/demo_dbs. Copy it, then name your own files, tables and columns. A check whose table or column is not found is reported as skipped; nothing is guessed.",
+  "databases": {
+    "docs": "audit-out/demo_dbs/docs.db",
+    "mail": "audit-out/demo_dbs/mail.db",
+    "catalog": "audit-out/demo_dbs/catalog.db"
+  },
+  "empty_text": [{"db": "mail", "table": "attachments", "column": "extracted_text", "id": "id", "show": "filename"}],
+  "duplicate_keys": [{"db": "mail", "table": "emails", "column": "message_id"}],
+  "orphans": [{"db": "mail", "child": "attachments", "child_column": "email_id", "parent": "emails", "parent_column": "id"}],
+  "entity_spellings": [
+    {"db": "catalog", "table": "products", "column": "brand_owner"},
+    {"db": "mail", "table": "organizations", "column": "name"}
+  ],
+  "bench": {
+    "cases": "bench/cases.json",
+    "notes": "bench/audit_notes.json",
+    "sources": {
+      "documents": {"db": "docs", "fts": "passages_fts", "table": "passages", "rowid_column": "id", "id_column": "pid", "unit_column": "pid", "locator_columns": ["doc_id", "page", "section", "heading"]},
+      "mail": {"db": "mail", "fts": "emails_fts", "table": "emails", "rowid_column": "id", "id_column": "id", "id_prefix": "mail:", "unit_column": "message_id", "snippet_column_index": 1, "locator_columns": ["mailbox", "message_id", "sent_at", "subject"]},
+      "catalog": {"db": "catalog"}
+    }
+  }
+}
