@@ -11,9 +11,9 @@ Standard library only. No network module. No language model, local or remote.
 - **No network calls.** Check the imports yourself:
 
   ```
-  grep -nE "^(import|from) " audit.py
+  grep -nE "^ *(import|from) " audit.py
   ```
-  PowerShell: `Select-String -Pattern '^(import|from) ' audit.py`
+  PowerShell: `Select-String -Pattern '^ *(import|from) ' audit.py`
 
 ### WAL databases
 

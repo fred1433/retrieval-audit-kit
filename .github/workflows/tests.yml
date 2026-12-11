@@ -35,4 +35,8 @@ jobs:
           ls "audit out/demo_dbs" > after.txt
           diff before.txt after.txt && echo "No file created next to mail.db"
       - name: Imports of audit.py (no network module)
-        run: grep -nE "^(import|from) " audit.py
+        run: grep -nE "^ *(import|from) " audit.py
+      - name: Same import check in PowerShell (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Select-String -Pattern '^ *(import|from) ' audit.py
