@@ -86,7 +86,7 @@ No sales figures are included. Sales-data calculations are not evaluated by this
 ```
 python -m unittest discover -s tests -v
 ```
-The GitHub Actions workflow runs them on Windows, Linux and macOS with Python 3.9 and 3.13, runs the demo in a folder whose name contains a space, and checks that inspecting a WAL file creates nothing next to it.
+The GitHub Actions workflow runs them on Windows, Linux and macOS with Python 3.10 and 3.13, runs the demo in a folder whose name contains a space, and checks that inspecting a WAL file creates nothing next to it.
 
 ## Limits
 
