@@ -1,0 +1,45 @@
+{
+  "note": "SYNTHETIC test set. Every company, person, address and message below is invented for this kit; domains use the reserved .example suffix. Nothing here describes a real organisation or a real exchange.",
+  "defects_injected": {
+    "indexed_before_these_rows": [9, 14],
+    "duplicate_message_id": ["<pell-price-0302@pellstreet.example>"],
+    "attachment_pointing_to_missing_email": [5],
+    "attachments_without_text": [2, 3],
+    "organisation_spellings": ["Lowfield Granola Co.", "LOWFIELD GRANOLA COMPANY", "Lowfield Granola", "Pell Street Kombucha", "Pell St. Kombucha"]
+  },
+  "emails": [
+    {"id": 1, "message_id": "<bor-0203@northgate.example>", "mailbox": "dana", "sent_at": "2026-02-03T09:12", "from": "dana@northgate.example", "to": "ops@lowfield.example", "subject": "Broker of Record form for Riverbend", "body": "Hi Marta, attached is the signed Broker of Record form. Once Riverbend files it, Northgate can enter promotions and price changes for Lowfield on the distributor portal. Dana, Northgate Brokerage"},
+    {"id": 2, "message_id": "<lf-plan-0210@lowfield.example>", "mailbox": "dana", "sent_at": "2026-02-10T16:40", "from": "marta@lowfield.example", "to": "dana@northgate.example", "subject": "Spring promotion plan", "body": "Dana, for the spring promotion we would like 15% off-invoice on the 12 oz granola pouches, with April buy dates, and a TPR at the two co-ops. Plan attached. Marta, Lowfield Granola Co."},
+    {"id": 3, "message_id": "<pell-setup-0211@pellstreet.example>", "mailbox": "dana", "sent_at": "2026-02-11T11:05", "from": "sam@pellstreet.example", "to": "dana@northgate.example", "subject": "New item setup: ginger kombucha 16 oz", "body": "New item paperwork for the ginger 16 oz is done. Can you check the case pack before it goes to Riverbend? Sam, Pell Street Kombucha"},
+    {"id": 4, "message_id": "<rb-review-0214@riverbend.example>", "mailbox": "dana", "sent_at": "2026-02-14T08:30", "from": "buyer@riverbend.example", "to": "dana@northgate.example", "subject": "Category review dates, snacks and cereal", "body": "Our snacks and cereal category review closes March 27. Send new item proposals before then. Riverbend Natural Distributors"},
+    {"id": 5, "message_id": "<lf-sub-0220@northgate.example>", "mailbox": "dana", "sent_at": "2026-02-20T14:02", "from": "dana@northgate.example", "to": "buyer@riverbend.example", "subject": "Lowfield Granola spring promotion submitted", "body": "We entered the Lowfield Granola spring promotion on the portal today: 15% off-invoice on the 12 oz pouches, April buy dates. Please confirm it shows on your side. Dana"},
+    {"id": 6, "message_id": "<pell-price-0302@pellstreet.example>", "mailbox": "dana", "sent_at": "2026-03-02T10:15", "from": "sam@pellstreet.example", "to": "dana@northgate.example", "subject": "Price change on the 12-packs", "body": "Our cost on the 12-packs goes up 4% from July 1. Price letter attached so you can give the 90 days notice. Sam, Pell St. Kombucha"},
+    {"id": 7, "message_id": "<lf-scan-0304@lowfield.example>", "mailbox": "dana", "sent_at": "2026-03-04T13:22", "from": "marta@lowfield.example", "to": "dana@northgate.example", "subject": "Scanned co-op promo form", "body": "Scan of the signed co-op promo form attached. LOWFIELD GRANOLA COMPANY"},
+    {"id": 8, "message_id": "<cs-oos-0309@cedarsorrel.example>", "mailbox": "dana", "sent_at": "2026-03-09T09:47", "from": "lee@cedarsorrel.example", "to": "dana@northgate.example", "subject": "Out of stock: sea salt crackers", "body": "The sea salt crackers will be out for about five weeks while we change co-packers. Cedar & Sorrel Snacks"},
+    {"id": 9, "message_id": "<lf-demo-0312@lowfield.example>", "mailbox": "dana", "sent_at": "2026-03-12T17:03", "from": "marta@lowfield.example", "to": "dana@northgate.example", "subject": "Re: Spring promotion plan", "body": "Adding two in-store demo weekends in April to the Lowfield spring promotion. Same buy dates. Marta, Lowfield Granola"},
+    {"id": 10, "message_id": "<rb-mcb-0315@riverbend.example>", "mailbox": "dana", "sent_at": "2026-03-15T07:55", "from": "ar@riverbend.example", "to": "dana@northgate.example", "subject": "Chargeback backup, February", "body": "February chargeback backup attached for your brands, by distribution center. Riverbend Natural Distributors"},
+    {"id": 11, "message_id": "<pell-spring-0318@pellstreet.example>", "mailbox": "dana", "sent_at": "2026-03-18T12:40", "from": "sam@pellstreet.example", "to": "dana@northgate.example", "subject": "Spring promotion for kombucha", "body": "For spring we can fund a 2-for-$6 at the co-ops in May. Is that too late for the promotion calendar? Sam"},
+    {"id": 12, "message_id": "<ng-notes-0320@northgate.example>", "mailbox": "dana", "sent_at": "2026-03-20T18:10", "from": "dana@northgate.example", "to": "team@northgate.example", "subject": "Weekly notes", "body": "Lowfield promo entered, waiting for confirmation. Pell Street price letter received. Cedar & Sorrel out of stock notice sent."},
+    {"id": 13, "message_id": "<pell-price-0302@pellstreet.example>", "mailbox": "shared", "sent_at": "2026-03-02T10:15", "from": "sam@pellstreet.example", "to": "dana@northgate.example", "subject": "Price change on the 12-packs", "body": "Our cost on the 12-packs goes up 4% from July 1. Price letter attached so you can give the 90 days notice. Sam, Pell St. Kombucha"},
+    {"id": 14, "message_id": "<cs-ded-0325@cedarsorrel.example>", "mailbox": "dana", "sent_at": "2026-03-25T15:31", "from": "lee@cedarsorrel.example", "to": "dana@northgate.example", "subject": "Deduction we do not recognise", "body": "There is a deduction on our last remittance we cannot match to any promotion. Can you dispute it? Cedar & Sorrel Snacks"}
+  ],
+  "attachments": [
+    {"id": 1, "email_id": 1, "filename": "broker_of_record_signed.pdf", "mime": "application/pdf", "extracted_text": "Broker of Record. Brand: Lowfield Granola Co. Broker: Northgate Brokerage. Signed February 2, 2026."},
+    {"id": 2, "email_id": 2, "filename": "spring_promo_plan.xlsx", "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "extracted_text": null},
+    {"id": 3, "email_id": 7, "filename": "coop_promo_form_scan.pdf", "mime": "application/pdf", "extracted_text": ""},
+    {"id": 4, "email_id": 10, "filename": "chargebacks_feb.csv", "mime": "text/csv", "extracted_text": "dc,brand,amount\nDC-East,Lowfield Granola,412.50\nDC-East,Pell Street Kombucha,96.00"},
+    {"id": 5, "email_id": 99, "filename": "price_list_2026.pdf", "mime": "application/pdf", "extracted_text": "Cedar & Sorrel Snacks price list 2026."},
+    {"id": 6, "email_id": 6, "filename": "price_letter_july.pdf", "mime": "application/pdf", "extracted_text": "Pell Street Kombucha. Cost increase of 4% effective July 1, 2026."},
+    {"id": 7, "email_id": 14, "filename": "remittance_detail.pdf", "mime": "application/pdf", "extracted_text": "Remittance detail. Deduction code PR-118, amount 238.40."}
+  ],
+  "organizations": [
+    {"id": 1, "name": "Lowfield Granola Co.", "role": "brand"},
+    {"id": 2, "name": "LOWFIELD GRANOLA COMPANY", "role": "brand"},
+    {"id": 3, "name": "Lowfield Granola", "role": "brand"},
+    {"id": 4, "name": "Pell Street Kombucha", "role": "brand"},
+    {"id": 5, "name": "Pell St. Kombucha", "role": "brand"},
+    {"id": 6, "name": "Cedar & Sorrel Snacks", "role": "brand"},
+    {"id": 7, "name": "Riverbend Natural Distributors", "role": "distributor"},
+    {"id": 8, "name": "Northgate Brokerage", "role": "broker"}
+  ]
+}

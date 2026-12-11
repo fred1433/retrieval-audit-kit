@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "knowledge-search": {
+      "command": "python",
+      "args": ["server/search_server.py", "--db", "data/docs.db", "--token", "demo-placeholder-not-a-secret"],
+      "env": {"SEARCH_API_KEY": "demo-placeholder-not-a-secret", "LOG_LEVEL": "info"}
+    },
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./exports"]
+    }
+  }
+}

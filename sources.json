@@ -1,0 +1,10 @@
+{
+  "consulted": "2026-12-11",
+  "rule": "Third-party documents are not redistributed. The kit holds short quoted excerpts with page and section; download each document once, by hand, from the URL below to check them. No robot, no portal access.",
+  "sources": [
+    {"id": "kehe-spp-2025", "title": "KeHE Distributors, LLC, Supplier Policies & Procedures", "edition": "Effective November 1, 2025 (21 pages)", "url": "https://us-east-1.graphassets.com/AaZQD68KNQ46abk6wQUdWz/cmox8mhkjb3ha07k5xeill5pr", "format": "PDF", "passages_used": ["p. 4 contact list (2 rows used + 1 distractor)", "p. 5 checklist", "1.1", "1.3", "2.3", "3.2", "3.3 (2)", "4.4", "4.7", "5.1", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "9.2"]},
+    {"id": "kehe-stg-2024", "title": "KeHE Supplier Technology Guide", "edition": "Effective December 20, 2024 (3 pages)", "url": "https://media.graphassets.com/ZKDwht5SmGUd43e9Nh6A", "format": "PDF", "passages_used": ["introduction", "I", "II: EDI 860, 855, 810, 812"]},
+    {"id": "usda-fdc-branded", "title": "USDA FoodData Central, Branded Foods", "edition": "API search results retrieved 2026-12-11", "license": "CC0 1.0, public domain (stated at https://fdc.nal.usda.gov/api-guide)", "url": "https://api.nal.usda.gov/fdc/v1/foods/search", "queries": ["granola", "almond butter", "kombucha", "nature's path"], "citation": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov."},
+    {"id": "synthetic", "title": "Synthetic test set (fixtures_synthetic/)", "edition": "Written for this kit", "note": "Invented emails, attachments, organisations and a sample Claude project. Defects are injected on purpose and listed in mail.json."}
+  ]
+}

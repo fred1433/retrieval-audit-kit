@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": ["mcp__knowledge-search__search_documents", "mcp__knowledge-search__get_email", "Read(./exports/**)"],
+    "ask": ["mcp__files__write_file"],
+    "deny": ["Bash(rm:*)", "mcp__knowledge-search__run_sql"]
+  },
+  "enabledMcpjsonServers": ["knowledge-search", "files"]
+}
