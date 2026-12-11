@@ -1,0 +1,42 @@
+{
+  "written": "2026-12-11, after the first run of the frozen bench. Counts and results are not typed here: the report reads them from the run.",
+  "main_case": "C01",
+  "path_tested": "Direct FTS5 query on the demo index, with a query translated by hand from each question.",
+  "still_to_examine": [
+    "Filters and ranking added by a custom search layer on top of FTS5.",
+    "How results from several databases are merged and cut.",
+    "How many results an MCP tool returns, and whether it says when it truncates.",
+    "Which tool the agent chooses, and what it writes from the results."
+  ],
+  "not_evaluated": [
+    "Sales-data calculations: not evaluated in this demo. Planned control: the same checks as C12 (unit, period, granularity, joins, double counts) on sales tables."
+  ],
+  "cases": {
+    "C01": {
+      "conclusion": [
+        {"text": "The brand completes KeHE's Broker of Record Form, which authorises its broker to submit promotions on its behalf.", "evidence": ["SPP-1.3", "SPP-p5-checklist"]},
+        {"text": "Promotions are entered in the Promotional Roadmap on the KeHE CONNECT Supplier Portal.", "evidence": ["SPP-1.3", "SPP-7.2", "SPP-p4-promo"]},
+        {"text": "They must arrive before the deadlines in KeHE's Promotion Schedule. That schedule lives on the portal, not in this corpus, so no date can be given.", "evidence": ["SPP-7.2"]}
+      ],
+      "conclusion_limit": "These passages state the rule. They do not show that a given broker holds the authorisation, or that a given promotion was accepted.",
+      "justification": "Each sentence of the conclusion was checked by hand against the passages it cites.",
+      "diagnosis": [
+        {"status": "verified", "text": "The index uses FTS5's default tokenizer, unicode61, which matches whole words only. Section 7.2 says \"brokers\" and \"promotional\", so the words \"broker\" and \"promotions\" do not match it.", "evidence": ["SPP-7.2"]},
+        {"status": "verified", "text": "The query asks for both words in the same passage. The checklist names the form but not promotions; the contact list names the roadmap but not the broker.", "evidence": ["SPP-p5-checklist", "SPP-p4-promo"]},
+        {"status": "hypothesis", "text": "Any search configured this way (whole-word tokenizer, every term required) would split a cross-source question like this one. To confirm on a real search path, never assumed."},
+        {"status": "not run", "text": "FTS5 integrity-check: it needs write access, so the kit does not run it."}
+      ],
+      "recommendation": "Before touching the index, rewrite the query: prefix terms joined by OR, ranked by bm25, one query per required element. Re-indexing with a stemming tokenizer (porter) comes next, and since it rebuilds the index it waits for written approval.",
+      "validation_query": "broker* OR promot*",
+      "validation_test": "Pass if every reference passage for C01 is in the top 5. Then rerun the whole bench: a broader query can push other evidence down."
+    },
+    "C13": {
+      "diagnosis": [
+        {"status": "verified", "text": "The March 12 email has no entry in the index's docsize table: it was written after the index was built (defect injected in the test set)."},
+        {"status": "verified", "text": "The March 20 note says \"promo\", not \"promotion\"."}
+      ],
+      "validation_query": "lowfield promo*",
+      "validation_test": "The prefix query should recover the March 20 note but not the March 12 email, which only a re-index can bring back."
+    }
+  }
+}
