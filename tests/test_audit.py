@@ -79,7 +79,8 @@ class ReadOnly(unittest.TestCase):
         created = res["directories"][0]["created"]
         self.assertEqual(sorted(created), ["live.db-shm", "live.db-wal"])
         self.assertFalse(res["source_files_untouched"])
-        self.assertIn("A change was seen", res["guarantee"][0])
+        self.assertIn("SQLite created", res["guarantee"][0])
+        self.assertTrue(all(c["created_by_kit"] for c in res["changes"]))
 
     def test_ingestion_stopped_opens_wal_without_creating_files(self):
         db = self.src / "frozen.db"
@@ -174,7 +175,8 @@ class Checks(unittest.TestCase):
 
     def test_entity_normalisation(self):
         self.assertEqual(audit.normalise_entity("NATURE'S PATH FOODS, INC."), audit.normalise_entity("Nature's Path Foods Inc."))
-        self.assertNotEqual(audit.normalise_entity("Pell Street"), audit.normalise_entity("Pell St."))
+        self.assertEqual(audit.normalise_entity("Pell Street"), audit.normalise_entity("Pell St."))
+        self.assertNotEqual(audit.normalise_entity("Pell Street"), audit.normalise_entity("Bell Street"))
 
     def test_secrets_are_masked(self):
         proj = self.dir / "proj"

@@ -23,10 +23,12 @@
       "diagnosis": [
         {"status": "verified", "text": "The index uses FTS5's default tokenizer, unicode61, which matches whole words only. Section 7.2 says \"brokers\" and \"promotional\", so the words \"broker\" and \"promotions\" do not match it.", "evidence": ["SPP-7.2"]},
         {"status": "verified", "text": "The query asks for both words in the same passage. The checklist names the form but not promotions; the contact list names the roadmap but not the broker.", "evidence": ["SPP-p5-checklist", "SPP-p4-promo"]},
-        {"status": "hypothesis", "text": "Any search configured this way (whole-word tokenizer, every term required) would split a cross-source question like this one. To confirm on a real search path, never assumed."},
+        {"status": "hypothesis", "text": "Any search configured this way (whole-word tokenizer, every term required) would split a question whose evidence spans several sections, like this one. To confirm on a real search path, never assumed."},
         {"status": "not run", "text": "FTS5 integrity-check: it needs write access, so the kit does not run it."}
       ],
-      "recommendation": "Before touching the index, rewrite the query: prefix terms joined by OR, ranked by bm25, one query per required element. Re-indexing with a stemming tokenizer (porter) comes next, and since it rebuilds the index it waits for written approval.",
+      "finding": "The first result identifies the broker authorisation and submission route. It misses the requirement to meet KeHE's Promotion Schedule.",
+      "finding_holds_if": {"rank_1": "SPP-1.3", "missed": ["SPP-7.2"]},
+      "recommendation": "Rewrite the query with prefix terms joined by OR, ranked by bm25 (validation query below). Test this rewrite across the remaining questions before changing the retrieval policy. This result does not establish a need to rebuild the index.",
       "validation_query": "broker* OR promot*",
       "validation_test": "Pass if every reference passage for C01 is in the top 5. Then rerun the whole bench: a broader query can push other evidence down."
     },

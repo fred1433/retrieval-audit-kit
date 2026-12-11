@@ -23,7 +23,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: SQLite and FTS5 in this Python
         run: python -c "import sqlite3,sys; c=sqlite3.connect(':memory:'); c.execute('create virtual table t using fts5(a)'); print(sys.version, sqlite3.sqlite_version, 'FTS5 ok')"
-      - name: Unit tests (read-only behaviour, WAL policy, masking, CLI errors)
+      - name: Unit and regression tests (read-only behaviour, WAL policy, locks, Ctrl+C, bounded checks, bench scoring)
         run: python -m unittest discover -s tests -v
       - name: Demo, in a folder whose name has a space
         run: python audit.py demo --out "audit out"
@@ -34,7 +34,7 @@ jobs:
           python audit.py inventory --db "audit out/demo_dbs/mail.db" --out "inv out"
           ls "audit out/demo_dbs" > after.txt
           diff before.txt after.txt && echo "No file created next to mail.db"
-      - name: Imports of audit.py (no network module)
+      - name: Imports of audit.py
         run: grep -nE "^ *(import|from) " audit.py
       - name: Same import check in PowerShell (Windows)
         if: runner.os == 'Windows'
